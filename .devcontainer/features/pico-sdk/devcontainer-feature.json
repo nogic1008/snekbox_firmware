@@ -1,0 +1,16 @@
+{
+    "name": "Raspberry Pi Pico SDK",
+    "id": "pico-sdk",
+    "version": "1.0.0",
+    "description": "Installs a pinned Raspberry Pi Pico SDK.",
+    "options": {
+        "version": {
+            "type": "string",
+            "default": "2.1.1",
+            "description": "Pico SDK Git tag to install."
+        }
+    },
+    "containerEnv": {
+        "PICO_SDK_PATH": "/opt/pico-sdk"
+    }
+}

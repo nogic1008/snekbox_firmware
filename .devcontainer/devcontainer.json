@@ -1,0 +1,30 @@
+{
+    "name": "C++ with Pico SDK",
+    "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-24.04",
+    "features": {
+        "ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
+            "packages": "gcc-arm-none-eabi,libnewlib-arm-none-eabi,libstdc++-arm-none-eabi-newlib,gdb-multiarch,openocd"
+        },
+        "./features/pico-sdk": {
+            "version": "2.1.1"
+        }
+    },
+    "containerEnv": {
+        "PICO_SDK_PATH": "/opt/pico-sdk"
+    },
+    "postCreateCommand": "git submodule update --init --recursive",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "raspberry-pi.raspberry-pi-pico",
+                "ms-vscode.cmake-tools",
+                "ms-vscode.cpptools",
+                "marus25.cortex-debug"
+            ],
+            "settings": {
+                "cmake.useCMakePresets": "always",
+                "cmake.configureOnOpen": true
+            }
+        }
+    }
+}
